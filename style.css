@@ -1,0 +1,114 @@
+/* ألوان الصفحة: غيّرها من هنا */
+:root {
+  --blue: #234a8a;
+  --white: #ffffff;
+  --cheese: #ffc94a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--blue);
+  color: var(--white);
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+header {
+  padding: 20px;
+}
+
+.logo {
+  width: 150px;
+  margin: 0 auto;
+}
+
+main,
+footer {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.menu {
+  padding: 32px 20px;
+}
+
+h1,
+.name,
+.price {
+  font-family: "Lalezar", Tahoma, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 48px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 2px solid rgb(255 255 255 / 30%);
+}
+
+.name {
+  font-size: 32px;
+}
+
+.price {
+  font-size: 40px;
+  color: var(--cheese);
+  white-space: nowrap;
+}
+
+.price small {
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-size: 16px;
+}
+
+footer img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* الشاشات الكبيرة: الصورة جنب المنيو */
+@media (min-width: 760px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .menu {
+    padding: 32px 48px;
+  }
+}
+
+@media (min-width: 760px) {
+  footer {
+    max-width: 560px;
+    padding: 48px 0;
+  }
+}
