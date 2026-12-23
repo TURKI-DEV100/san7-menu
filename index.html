@@ -3,47 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>منيو سان سفن</title>
-  <meta name="description" content="منيو مطعم سان سفن: الأصناف والأسعار">
+  <title>سان سفن | اطلب برقرك</title>
+  <meta name="description" content="اطلب من مطعم سان سفن: برقر سماش، فيلي ستيك، وبرقر كرسبي. توصيل أو استلام.">
+  <meta name="theme-color" content="#1b3f86">
   <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Lalezar&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lalezar&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <img class="logo" src="images/logo.png" alt="شعار سان سفن" width="401" height="300">
+  <header class="top">
+    <a href="#home" class="brand"><img src="images/logo.png" alt="سان سفن" width="401" height="300"></a>
+    <nav>
+      <a href="#menu">المنيو</a>
+      <a href="#kitchen">من مطبخنا</a>
+      <a href="#support">الدعم</a>
+    </nav>
+    <button class="cart-button" type="button" data-open-cart>السلة <b data-count>0</b></button>
   </header>
 
   <main>
-    <img class="photo" src="images/smash.jpg" alt="برقر سماش مقسوم نصفين والجبن ذايب" width="720" height="760">
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>برقر من النار<br><em>لين يدك</em></h1>
+        <div class="mode" role="group" aria-label="طريقة الطلب">
+          <button type="button" data-mode="delivery">توصيل</button>
+          <button type="button" data-mode="pickup">استلام</button>
+        </div>
+        <a class="button" href="#menu">ابدأ الطلب</a>
+      </div>
+      <div class="hero-photo">
+        <img src="images/smash.jpg" alt="برقر سماش مقسوم نصفين والجبن ذايب" width="720" height="760">
+        <p class="sticker">سماش <b>20</b> ريال</p>
+      </div>
+    </section>
 
-    <section class="menu">
-      <h1>المنيو</h1>
+    <section class="menu" id="menu">
+      <h2>وش تشتهي؟</h2>
+      <div class="filters" role="group" aria-label="أقسام المنيو"></div>
+      <div class="grid"></div>
+    </section>
 
-      <!-- لإضافة صنف جديد: انسخ من <li> إلى </li> وغيّر الاسم والسعر -->
-      <ul>
-        <li>
-          <span class="name">برقر سماش</span>
-          <span class="price">20 <small>ريال</small></span>
-        </li>
-        <li>
-          <span class="name">فيلي ستيك</span>
-          <span class="price">24 <small>ريال</small></span>
-        </li>
-        <li>
-          <span class="name">برقر كرسبي</span>
-          <span class="price">18 <small>ريال</small></span>
-        </li>
-      </ul>
+    <section class="kitchen" id="kitchen">
+      <h2>من مطبخنا</h2>
+      <div class="photos">
+        <img src="images/fire.jpg" alt="شريحة لحم على الشواية والنار حولها" width="720" height="860" loading="lazy">
+        <img src="images/cheese-pull.jpg" alt="كورة جبن تنمط بين يدين" width="720" height="720" loading="lazy">
+        <img src="images/fork.jpg" alt="قطعة دجاج بالصوص والسمسم على شوكة" width="640" height="640" loading="lazy">
+        <img src="images/shop.jpg" alt="واجهة سان سفن بالليل" width="740" height="740" loading="lazy">
+      </div>
+    </section>
+
+    <section class="support" id="support">
+      <h2>تحتاج مساعدة؟</h2>
+      <p>عندك سؤال أو ملاحظة على طلبك؟ كلمنا على واتساب.</p>
+      <button class="button whatsapp" type="button" data-support>تواصل واتساب</button>
     </section>
   </main>
 
   <footer>
-    <img src="images/shop.jpg" alt="واجهة مطعم سان سفن بالليل" width="740" height="740" loading="lazy">
+    <img src="images/logo.png" alt="" width="401" height="300">
+    <p>بالعافية على قلبك</p>
   </footer>
 
+  <button class="float whatsapp" type="button" data-support aria-label="الدعم على واتساب">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8 10.5h8M8 14h5"/></svg>
+  </button>
+
+  <dialog class="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">سلتك</h2>
+      <button type="button" class="close" data-close-cart aria-label="إغلاق السلة">✕</button>
+    </div>
+    <p class="empty">السلة فاضية. اختر لك شي من المنيو.</p>
+    <form class="order">
+      <ul class="lines"></ul>
+      <div class="mode" role="group" aria-label="طريقة الطلب">
+        <button type="button" data-mode="delivery">توصيل</button>
+        <button type="button" data-mode="pickup">استلام</button>
+      </div>
+      <label>الاسم <input name="customer" autocomplete="name" required></label>
+      <label class="address">عنوان التوصيل <input name="address" autocomplete="street-address" placeholder="الحي والشارع، أو رابط الموقع"></label>
+      <label>ملاحظات <input name="notes" placeholder="مثلاً: بدون بصل"></label>
+      <p class="total"><span>المجموع</span> <b><span data-total>0</span> ريال</b></p>
+      <p class="fee">رسوم التوصيل غير محسوبة، ونأكدها لك على واتساب.</p>
+      <button class="button whatsapp" type="submit">أرسل الطلب على واتساب</button>
+    </form>
+  </dialog>
+
+  <p class="toast" role="status"></p>
+
+  <script src="menu.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
